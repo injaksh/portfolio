@@ -1,6 +1,6 @@
 # Yousef Ahmed — Portfolio
 
-A dependency-free, static portfolio for Yousef Ahmed, Full Stack Web Developer specializing in PHP and Laravel. It is compatible with GitHub Pages and does not require a PHP runtime or backend.
+A dependency-free, static portfolio for Yousef Ahmed, Junior Full-Stack Developer specializing in PHP and Laravel. It is compatible with GitHub Pages and does not require a PHP runtime or backend.
 
 ## Project structure
 
@@ -12,12 +12,13 @@ portfolio/
 │   ├── css/portfolio.css      # Design tokens, layout, responsive styles
 │   ├── data/
 │   │   ├── profile.js         # Name, title and social/contact links
+│   │   ├── education.js       # MET studies and NTI training timeline
+│   │   ├── experience.js     # Project-based practical experience
 │   │   ├── projects.js        # Project content (edit this to manage projects)
-│   │   ├── services.js        # Services shown on the page
 │   │   ├── skills.js          # Categorized skills
 │   │   └── translations.js    # English and Arabic page copy
 │   └── js/app.js              # Rendering and small interactive behaviors
-├── webfonts/                  # Existing font assets
+├── scripts/serve.py           # Local static server with JavaScript MIME support
 └── README.md
 ```
 
@@ -26,23 +27,23 @@ portfolio/
 - Semantic HTML5
 - CSS3 with shared custom properties for color, type, spacing, radii and motion
 - Modern browser JavaScript modules; no framework or runtime dependencies
-- Google Fonts (DM Sans and Manrope), with local system font fallbacks
+- Google Fonts (Cairo, Noto Sans Arabic, Tajawal, DM Sans, and Manrope), with local system font fallbacks
 
 ## Run locally
 
-JavaScript modules need to be served over HTTP. From the project folder, run either:
+JavaScript modules need to be served over HTTP. On Windows, run the included server from the project folder:
 
 ```bash
-python -m http.server 8000
+python scripts/serve.py
 ```
 
-or, if you have Node.js installed:
+Then open `http://localhost:8000`. The included server sets a JavaScript MIME type that browsers require for ES modules. Alternatively, if you use Node.js:
 
 ```bash
 npx serve .
 ```
 
-Open `http://localhost:8000` (or the address printed by `serve`). There are no dependencies to install, and no compile/build step.
+There are no dependencies to install, and no compile/build step.
 
 ## Add a project
 
@@ -55,13 +56,12 @@ Edit only [`src/data/projects.js`](src/data/projects.js). Add one object to the 
   description: "A Laravel application for tracking products and stock changes.",
   image: "imeges/laravel-inventory.png",
   imageAlt: "Inventory dashboard with a product list",
-  technologies: ["Laravel", "PHP", "MySQL", "Blade"],
+  technologies: ["Laravel", "PHP", "MySQL"],
   category: "Full stack",
   liveUrl: "https://your-real-demo.example",
   githubUrl: "https://github.com/your-account/your-repository",
   featured: true,
-  year: "2026",
-  features: ["Product management", "Stock tracking", "Authentication"],
+  features: ["Product management", "Stock tracking"],
 },
 ```
 
@@ -77,14 +77,14 @@ To maintain the project list:
 6. **Feature or unfeature:** set `featured` to `true` or `false`.
 7. **Remove:** delete the complete object from the array, including its surrounding comma as needed.
 
-`category`, `year`, and `features` are optional. Leave unavailable facts blank; the layout handles missing optional values.
+`category` and `features` are optional. Leave unavailable facts blank; the layout handles missing optional values.
 
 ## Update personal information
 
-- Change name, title, and social links in [`src/data/profile.js`](src/data/profile.js). Only real profile URLs should be listed. GitHub and WhatsApp buttons in the contact panel are omitted when their URL values are empty.
+- Change email, phone, and social links in [`src/data/profile.js`](src/data/profile.js). Edit names, titles, and other page copy in [`src/data/translations.js`](src/data/translations.js). Only real contact details and profile URLs should be listed; empty contact values hide their actions.
 - Edit grouped skills and their labels in [`src/data/skills.js`](src/data/skills.js). Remove any technology or concept you do not want to claim.
-- Edit service titles and descriptions in [`src/data/services.js`](src/data/services.js).
-- Update English and Arabic interface copy in [`src/data/translations.js`](src/data/translations.js); update project translations in `src/data/projects.js` and service translations in `src/data/services.js`.
+- Update MET and NTI entries in [`src/data/education.js`](src/data/education.js); the current NTI entry is a 120-hour certified Full-Stack Web Development program. Update practical project experience in [`src/data/experience.js`](src/data/experience.js). Do not add unverified dates, employers, or clients.
+- Update English and Arabic interface copy in [`src/data/translations.js`](src/data/translations.js), and project translations in [`src/data/projects.js`](src/data/projects.js).
 - Replace personal/project images in `imeges/` and keep their paths current.
 - Edit SEO title and description in `index.html`.
 - Shared colors, fonts, spacing, breakpoints, radii and transitions live at the top of [`src/css/portfolio.css`](src/css/portfolio.css).
@@ -99,4 +99,4 @@ There is no build step. Commit and push the site files to the branch configured 
 
 ## Contact integration
 
-The portfolio is static and does not submit a contact form. Current contact actions link to the GitHub profile and WhatsApp. Add a real email or form provider only after configuring a valid address or service endpoint in `src/data/profile.js` and updating the page markup as needed.
+The portfolio is static and does not submit a contact form. Contact actions use the configured email, phone, LinkedIn, GitHub, and WhatsApp links in `src/data/profile.js`.

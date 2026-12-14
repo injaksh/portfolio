@@ -1,14 +1,13 @@
-/** Personal and social details shown throughout the portfolio. */
-export const profile = {
-  name: "Yousef Ahmed",
-  title: "Full Stack Web Developer",
-  specialization: "PHP & Laravel",
+/** Contact details and social links used by the portfolio. */
+window.PortfolioData = window.PortfolioData || {};
+window.PortfolioData.profile = {
+  email: "yousefjo1574@gmail.com",
+  phoneHref: "+201093549214",
   github: "https://github.com/injaksh",
+  linkedin: "https://linkedin.com/in/yousef-ahmed-930171386",
   whatsapp: "https://wa.me/qr/CLS4G4YS2RHPG1",
   socialLinks: [
     { label: "GitHub", url: "https://github.com/injaksh" },
-    { label: "WhatsApp", url: "https://wa.me/qr/CLS4G4YS2RHPG1" },
-    { label: "Instagram", url: "https://www.instagram.com/yousef_jo.1" },
-    { label: "Facebook", url: "https://www.facebook.com/share/17JNDW2Ss2/" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/yousef-ahmed-930171386" },
   ],
 };
