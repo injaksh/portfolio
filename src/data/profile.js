@@ -5,7 +5,7 @@ window.PortfolioData.profile = {
   phoneHref: "+201093549214",
   github: "https://github.com/injaksh",
   linkedin: "https://linkedin.com/in/yousef-ahmed-930171386",
-  whatsapp: "https://wa.me/qr/CLS4G4YS2RHPG1",
+  whatsapp: "https://wa.me/201093549214",
   socialLinks: [
     { label: "GitHub", url: "https://github.com/injaksh" },
     { label: "LinkedIn", url: "https://linkedin.com/in/yousef-ahmed-930171386" },
